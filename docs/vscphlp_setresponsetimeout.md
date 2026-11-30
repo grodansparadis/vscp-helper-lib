@@ -53,7 +53,7 @@ if result != vscp.VSCP_ERROR_SUCCESS:
 See the [Node.js binding](bindings.md#nodejs) for C API access and native library availability.
 
 ### See also
-[vscphlp_setAfterCommandSleep](vscphlp_setaftercommandsleep.md)
+[vscphlp_setAfterCommandSleep](vscphlp_setaftercommandsleep.md), [vscphlp_setKeepAlive](vscphlp_setkeepalive.md)
 
 
 

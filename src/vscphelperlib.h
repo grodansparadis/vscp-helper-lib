@@ -122,6 +122,8 @@ HELPERLIB_API int
 vscphlp_setResponseTimeout(long handle, unsigned long timeout );
 HELPERLIB_API int 
 vscphlp_setAfterCommandSleep(long handle, unsigned short sleeptime );
+HELPERLIB_API int
+vscphlp_setKeepAlive(long handle, unsigned long idle);
 
 #define VSCPHELPER_TLS_MODE_AUTO_SELECT 0
 #define VSCPHELPER_TLS_MODE_FORCE_TLS 1

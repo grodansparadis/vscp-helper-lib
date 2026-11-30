@@ -35,8 +35,8 @@ FetchContent_Declare(
   # its history and submodules.
   # Get URL_HASH with
   # curl -sL https://codeload.github.com/grodansparadis/vscp/tar.gz/<commit> | sha256sum
-  URL https://codeload.github.com/grodansparadis/vscp/tar.gz/50a5337c3d09b3c9dc68b2f2c38f27f3832da3a3
-  URL_HASH SHA256=fa144ac34be2bedf85da00cbef01bfd3a95c9f990ad611224a41ee43c45d8e81
+  URL https://codeload.github.com/grodansparadis/vscp/tar.gz/cefee98573701e02c50f6e5579f54ec8e4893a7c
+  URL_HASH SHA256=e2cea0f966eb5d1388a645ee251e57db962358bae620dda8ca4a7c2c8b4481e3
   ${VSCP_FETCH_URL_OPTIONS}
   ${VSCP_FETCH_CONTENT_OPTIONS}
 )

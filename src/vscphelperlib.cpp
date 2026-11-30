@@ -209,6 +209,26 @@ vscphlp_setAfterCommandSleep(long handle, unsigned short sleeptime)
     return VSCP_ERROR_SUCCESS;
 }
 
+///////////////////////////////////////////////////////////////////////////////
+// vscphlp_setKeepAlive
+//
+// OS TCP keepalive for connections opened after the call (0 = off).
+
+extern "C" DllExport int
+vscphlp_setKeepAlive(long handle, unsigned long idle)
+{
+    VscpRemoteTcpIf* pvscpif = getDriverObject(handle);
+    if (NULL == pvscpif) {
+        return VSCP_ERROR_INVALID_HANDLE;
+    }
+    if (static_cast<unsigned long long>(idle) > 0xffffffffULL) {
+        return VSCP_ERROR_PARAMETER;
+    }
+
+    pvscpif->setKeepAlive(static_cast<uint32_t>(idle));
+    return VSCP_ERROR_SUCCESS;
+}
+
 extern "C" DllExport int
 vscphlp_enableTLS(long handle, int enable)
 {

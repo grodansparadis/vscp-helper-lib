@@ -29,6 +29,7 @@
     * [vscphlp_getLastLoggingError](logging.md#errors-and-safety)
     * [vscphlp_setResponseTimeout](vscphlp_setresponsetimeout.md)
     * [vscphlp_setAfterCommandSleep](vscphlp_setaftercommandsleep.md)
+    * [vscphlp_setKeepAlive](vscphlp_setkeepalive.md)
     * [vscphlp_setTLSOptions](vscphlp_tls.md#vscphlp_settlsoptions)
     * [vscphlp_enableTLS](vscphlp_tls.md#vscphlp_enabletls)
     * [vscphlp_setTLSAutoSelect](vscphlp_tls.md#vscphlp_settlsautoselect)

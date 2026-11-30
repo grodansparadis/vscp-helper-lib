@@ -1,3 +1,4 @@
+#include <climits>
 #include <cstdlib>
 #include <array>
 #include <string>
@@ -951,5 +952,32 @@ TEST(FrameSecurity, ExistingEventApisAuthenticateAndEncrypt)
             EXPECT_EQ(std::vector<unsigned char>(sent.data, sent.data + sent.sizeData),
                       std::vector<unsigned char>(received.data, received.data + received.sizeData));
         }
+    }
+}
+
+TEST(TcpTransport, KeepAlive)
+{
+    EXPECT_EQ(VSCP_ERROR_INVALID_HANDLE, vscphlp_setKeepAlive(0, 30));
+#if ULONG_MAX > 0xffffffffUL
+    {
+        Session session;
+        ASSERT_NE(0, session.handle);
+        EXPECT_EQ(VSCP_ERROR_PARAMETER, vscphlp_setKeepAlive(session.handle, 0x100000000UL));
+    }
+#endif
+
+    // A line with keepalive works like any other, plain and TLS
+    for (const char* endpointName : { "VSCP_TEST_PLAIN", "VSCP_TEST_TLS" }) {
+        const char* endpoint = std::getenv(endpointName);
+        ASSERT_NE(nullptr, endpoint) << endpointName << " is not set";
+        Session session;
+        ASSERT_NE(0, session.handle);
+        ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_setKeepAlive(session.handle, 30));
+        ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_setResponseTimeout(session.handle, 500));
+        ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_open(session.handle, endpoint, "admin", "secret"));
+        EXPECT_EQ(VSCP_ERROR_SUCCESS, vscphlp_noop(session.handle));
+        EXPECT_EQ(VSCP_ERROR_SUCCESS, vscphlp_close(session.handle));
+        // Off again for a later open
+        EXPECT_EQ(VSCP_ERROR_SUCCESS, vscphlp_setKeepAlive(session.handle, 0));
     }
 }
