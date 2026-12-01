@@ -7,7 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
-## v16.0.0.303 - 2026-12-01
+## v16.0.0.304 - 2026-12-01
 
 - Build against VSCP v26.12.1.3: `vscphlp_getMeasurementZone()` gives the zone (data byte 1) of CLASS2.MEASUREMENT_STR and CLASS2.MEASUREMENT_FLOAT, it gave the subzone
 - New `vscphlp_setKeepAlive(handle, idle)`: OS TCP keepalive for a session's connection (first probe after `idle` seconds, then every `idle/3` s, 3 probes), to hold an idle line open and detect a dead one. Docs in docs/vscphlp_setkeepalive.md with a reconnect-with-backoff example. Test in tests/alltest/tcp_transport.cpp
