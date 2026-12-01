@@ -7,6 +7,9 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v16.0.0.303 - 2026-12-01
+
+- Build against VSCP v26.12.1.3: `vscphlp_getMeasurementZone()` gives the zone (data byte 1) of CLASS2.MEASUREMENT_STR and CLASS2.MEASUREMENT_FLOAT, it gave the subzone
 - New `vscphlp_setKeepAlive(handle, idle)`: OS TCP keepalive for a session's connection (first probe after `idle` seconds, then every `idle/3` s, 3 probes), to hold an idle line open and detect a dead one. Docs in docs/vscphlp_setkeepalive.md with a reconnect-with-backoff example. Test in tests/alltest/tcp_transport.cpp
 - Build against VSCP cefee985 (TCP keepalive in `VscpRemoteTcpIf`; the `vscpClientTcp` reconnect option)
 - Implemented 12 functions that the header declared but the library did not have: `vscphlp_getVscpDataFromString`, `vscphlp_getVscpDataArrayFromString`, `vscphlp_setEventToNow`, `vscphlp_setEventExToNow`, `vscphlp_getEncryptionCodeFromToken`, `vscphlp_getEncryptionTokenFromCode`, `vscphlp_encryptVscpUdpFrame`, `vscphlp_decryptVscpUdpFrame`, `vscphlp_getUDpFrameSizeFromEvent`, `vscphlp_getUDpFrameSizeFromEventEx` (now takes a `vscpEventEx *`), `vscphlp_writeEventToUdpFrame` and `vscphlp_writeEventExToUdpFrame`. All 191 declared functions are now exported. Docs for each (replacing placeholder pages); tests in `tests/alltest/api.cpp` (`test_api` target)
