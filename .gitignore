@@ -63,3 +63,6 @@ build/
 
 # Codacy tooling
 .codacy/
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/vscp-helper-lib.pdf

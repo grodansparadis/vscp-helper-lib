@@ -308,3 +308,5 @@
 
 * Other documentation
   * [VSCP documentation portal](https://docs.vscp.org)
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscp-helper-lib/releases/download/docs-latest/vscp-helper-lib.pdf)
