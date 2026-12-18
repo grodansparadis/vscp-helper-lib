@@ -25,6 +25,33 @@ The library is licensed under the [MIT License](https://opensource.org/licenses/
 
 You can view or download the VSCP helper library documentation [here](https://docs.vscp.org/#vscphelper).
 
+## Install with apt
+
+Released packages (`libvscphelper`) are served by the signed VSCP apt repository
+[apt.vscp.org](https://apt.vscp.org), for Debian and Raspberry Pi OS (bullseye, bookworm and trixie) and Ubuntu (jammy and noble).
+Add the repository once:
+
+```bash
+curl -fsSL https://apt.vscp.org/vscp-archive-keyring.gpg \
+  | sudo tee /usr/share/keyrings/vscp-archive-keyring.gpg >/dev/null
+. /etc/os-release
+echo "deb [signed-by=/usr/share/keyrings/vscp-archive-keyring.gpg] https://apt.vscp.org/ $VERSION_CODENAME main" \
+  | sudo tee /etc/apt/sources.list.d/vscp.list
+sudo apt update
+```
+
+then install with
+
+```bash
+sudo apt install libvscphelper
+```
+
+and `sudo apt upgrade` brings new releases. Not every release is built for
+every distribution and architecture: if apt does not find the package or the
+newest version, take it from the
+[releases page](https://github.com/grodansparadis/vscp-helper-lib/releases). See the
+[VSCP apt repository](https://github.com/grodansparadis/vscp/wiki/VSCP-apt-repository) wiki page for more.
+
 ## About versioning
 
 VSCP release versions use the format `year.month.patch`, where `year` is the last two digits of the year and `month` is the two-digit month. The patch number is incremented for each release within the same month.
