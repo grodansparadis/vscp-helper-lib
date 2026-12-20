@@ -8,6 +8,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 ## Unreleased
 
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
+
 ## v16.0.0.304 - 2026-12-01
 
 - Build against VSCP v26.12.1.3: `vscphlp_getMeasurementZone()` gives the zone (data byte 1) of CLASS2.MEASUREMENT_STR and CLASS2.MEASUREMENT_FLOAT, it gave the subzone
