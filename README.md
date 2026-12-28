@@ -10,6 +10,8 @@
 
 ![VSCP Helper Library](./docs/images/libvscphelper.jpeg)
 
+**Documentation:** <https://grodansparadis.github.io/vscp-helper-lib/>
+
 
 Helper functionality for [VSCP](https://www.vscp.org), packaged as a shared library.
 
