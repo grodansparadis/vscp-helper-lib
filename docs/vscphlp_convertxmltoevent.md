@@ -5,7 +5,7 @@ int vscphlp_convertXMLToEvent( vscpEvent *pEvent,
                                const char *pstr )
 ```
 
-> Added in 16.0.0.325
+> Added in 16.0.0.326
 
 ### Parameters
 
