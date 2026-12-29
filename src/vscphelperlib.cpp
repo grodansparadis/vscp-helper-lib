@@ -2354,6 +2354,78 @@ vscphlp_convertStringToEventEx(vscpEventEx* pEventEx, const char* p)
                                                       : VSCP_ERROR_ERROR;
 }
 
+///////////////////////////////////////////////////////////////////////////////
+// vscphlp_convertJSONToEvent
+//
+// Parse an event in JSON format, as vscphlp_convertEventToJSON writes it.
+//
+
+extern "C" int
+vscphlp_convertJSONToEvent(vscpEvent* pEvent, const char* p)
+{
+    if ((NULL == pEvent) || (NULL == p)) {
+        return VSCP_ERROR_INVALID_POINTER;
+    }
+
+    std::string str = std::string(p);
+    return vscp_convertJSONToEvent(pEvent, str) ? VSCP_ERROR_SUCCESS
+                                              : VSCP_ERROR_PARSING;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// vscphlp_convertJSONToEventEx
+//
+// Parse an event in JSON format, as vscphlp_convertEventExToJSON writes it.
+//
+
+extern "C" int
+vscphlp_convertJSONToEventEx(vscpEventEx* pEventEx, const char* p)
+{
+    if ((NULL == pEventEx) || (NULL == p)) {
+        return VSCP_ERROR_INVALID_POINTER;
+    }
+
+    std::string str = std::string(p);
+    return vscp_convertJSONToEventEx(pEventEx, str) ? VSCP_ERROR_SUCCESS
+                                              : VSCP_ERROR_PARSING;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// vscphlp_convertXMLToEvent
+//
+// Parse an event in XML format, as vscphlp_convertEventToXML writes it.
+//
+
+extern "C" int
+vscphlp_convertXMLToEvent(vscpEvent* pEvent, const char* p)
+{
+    if ((NULL == pEvent) || (NULL == p)) {
+        return VSCP_ERROR_INVALID_POINTER;
+    }
+
+    std::string str = std::string(p);
+    return vscp_convertXMLToEvent(pEvent, str) ? VSCP_ERROR_SUCCESS
+                                              : VSCP_ERROR_PARSING;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// vscphlp_convertXMLToEventEx
+//
+// Parse an event in XML format, as vscphlp_convertEventExToXML writes it.
+//
+
+extern "C" int
+vscphlp_convertXMLToEventEx(vscpEventEx* pEventEx, const char* p)
+{
+    if ((NULL == pEventEx) || (NULL == p)) {
+        return VSCP_ERROR_INVALID_POINTER;
+    }
+
+    std::string str = std::string(p);
+    return vscp_convertXMLToEventEx(pEventEx, str) ? VSCP_ERROR_SUCCESS
+                                              : VSCP_ERROR_PARSING;
+}
+
 // * * * * *    D A T A C O D I N G   * * * * *
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2900,6 +2972,7 @@ vscphlp_convertEventExToJSON(vscpEventEx* pEventEx, char* p, size_t len)
     // Copy in JSON string
     memset(p, 0, len);
 #ifdef WIN32
+    strncpy(p, str.c_str(), min(strlen(str.c_str()), len));
 #else
     strncpy(p, str.c_str(), std::min(strlen(str.c_str()), len));
 #endif

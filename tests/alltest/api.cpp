@@ -33,6 +33,133 @@ TEST(DataFromString, EventAndArray)
   EXPECT_EQ(VSCP_ERROR_INVALID_POINTER, vscphlp_getVscpDataFromString(NULL, "1"));
 }
 
+static void fillEventEx(vscpEventEx* ex)
+{
+  memset(ex, 0, sizeof(*ex));
+  ex->head       = VSCP_PRIORITY_NORMAL;
+  ex->vscp_class = 10;
+  ex->vscp_type  = 6;
+  ex->obid       = 77;
+  ex->year       = 2026;
+  ex->month      = 12;
+  ex->day        = 28;
+  ex->hour       = 13;
+  ex->minute     = 14;
+  ex->second     = 15;
+  ex->timestamp  = 123456;
+  for (int i = 0; i < 16; i++) {
+    ex->GUID[i] = (uint8_t) (0xF0 + i);
+  }
+  ex->sizeData = 4;
+  ex->data[0]  = 0x89;
+  ex->data[1]  = 0x02;
+  ex->data[2]  = 0x00;
+  ex->data[3]  = 0xE6;
+}
+
+// 2026-12-28T13:14:15.123456Z
+static const uint64_t EXPECTED_NS = 1798463655123456000ULL;
+
+// JSON and XML are written in the current event format (frame version
+// UNIX_NS): reading them back gives an event with timestamp_ns set. Written
+// again, the datetime also has the fraction of the second, and from then on
+// reading and writing gives the same text.
+static const char* EXPECTED_DATETIME = "2026-12-28T13:14:15.123456000Z";
+
+static void expectRead(const vscpEventEx& ex, const vscpEventEx& back)
+{
+  EXPECT_EQ(VSCP_HEADER16_FRAME_VERSION_UNIX_NS, back.head & VSCP_HEADER16_FRAME_VERSION_MASK);
+  EXPECT_EQ(ex.head & 0xFF, back.head & 0xFF);
+  EXPECT_EQ(EXPECTED_NS, back.timestamp_ns);
+  EXPECT_EQ(ex.vscp_class, back.vscp_class);
+  EXPECT_EQ(ex.vscp_type, back.vscp_type);
+  EXPECT_EQ(ex.obid, back.obid);
+  EXPECT_EQ(0, memcmp(ex.GUID, back.GUID, 16));
+  ASSERT_EQ(ex.sizeData, back.sizeData);
+  EXPECT_EQ(0, memcmp(ex.data, back.data, ex.sizeData));
+}
+
+TEST(JsonXml, EventExRoundTrip)
+{
+  vscpEventEx ex;
+  fillEventEx(&ex);
+  char text[4096], again[4096];
+
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToJSON(&ex, text, sizeof(text)));
+  EXPECT_NE(nullptr, strstr(text, "2026-12-28T13:14:15")) << text;
+  vscpEventEx back;
+  memset(&back, 0, sizeof(back));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertJSONToEventEx(&back, text)) << text;
+  expectRead(ex, back);
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToJSON(&back, text, sizeof(text)));
+  EXPECT_NE(nullptr, strstr(text, EXPECTED_DATETIME)) << text; // a month late before vscp b77097bc
+  memset(&back, 0, sizeof(back));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertJSONToEventEx(&back, text));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToJSON(&back, again, sizeof(again)));
+  EXPECT_STREQ(text, again);
+
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToXML(&ex, text, sizeof(text)));
+  memset(&back, 0, sizeof(back));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertXMLToEventEx(&back, text)) << text;
+  expectRead(ex, back);
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToXML(&back, text, sizeof(text)));
+  EXPECT_NE(nullptr, strstr(text, EXPECTED_DATETIME)) << text;
+  memset(&back, 0, sizeof(back));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertXMLToEventEx(&back, text));
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertEventExToXML(&back, again, sizeof(again)));
+  EXPECT_STREQ(text, again);
+}
+
+TEST(JsonXml, EventRoundTrip)
+{
+  vscpEventEx ex;
+  fillEventEx(&ex);
+  vscpEvent ev;
+  memset(&ev, 0, sizeof(ev));
+  vscpEvent* pev = &ev;
+  ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertVSCPfromEx(pev, &ex));
+  char text[4096], again[4096];
+
+  const char* formats[] = { "JSON", "XML" };
+  for (const char* fmt : formats) {
+    bool json = (0 == strcmp(fmt, "JSON"));
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, json ? vscphlp_convertEventToJSON(pev, text, sizeof(text))
+                                       : vscphlp_convertEventToXML(pev, text, sizeof(text)));
+    vscpEvent backEv;
+    memset(&backEv, 0, sizeof(backEv));
+    vscpEvent* back = &backEv;
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, json ? vscphlp_convertJSONToEvent(back, text)
+                                       : vscphlp_convertXMLToEvent(back, text)) << text;
+    vscpEventEx backEx;
+    memset(&backEx, 0, sizeof(backEx));
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, vscphlp_convertVSCPtoEx(&backEx, back));
+    expectRead(ex, backEx);
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, json ? vscphlp_convertEventToJSON(back, text, sizeof(text))
+                                       : vscphlp_convertEventToXML(back, text, sizeof(text)));
+    EXPECT_NE(nullptr, strstr(text, EXPECTED_DATETIME)) << text;
+    vscphlp_deleteVSCPevent(back); // frees the data, not the event
+    memset(back, 0, sizeof(vscpEvent));
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, json ? vscphlp_convertJSONToEvent(back, text)
+                                       : vscphlp_convertXMLToEvent(back, text));
+    ASSERT_EQ(VSCP_ERROR_SUCCESS, json ? vscphlp_convertEventToJSON(back, again, sizeof(again))
+                                       : vscphlp_convertEventToXML(back, again, sizeof(again)));
+    EXPECT_STREQ(text, again) << fmt;
+    vscphlp_deleteVSCPevent(back);
+  }
+  vscphlp_deleteVSCPevent(pev);
+}
+
+TEST(JsonXml, Errors)
+{
+  vscpEventEx ex;
+  memset(&ex, 0, sizeof(ex));
+  EXPECT_EQ(VSCP_ERROR_INVALID_POINTER, vscphlp_convertJSONToEventEx(NULL, "{}"));
+  EXPECT_EQ(VSCP_ERROR_INVALID_POINTER, vscphlp_convertJSONToEventEx(&ex, NULL));
+  EXPECT_EQ(VSCP_ERROR_INVALID_POINTER, vscphlp_convertXMLToEvent(NULL, "<event/>"));
+  EXPECT_EQ(VSCP_ERROR_PARSING, vscphlp_convertJSONToEventEx(&ex, "not json"));
+  EXPECT_EQ(VSCP_ERROR_PARSING, vscphlp_convertXMLToEventEx(&ex, "not xml"));
+}
+
 TEST(EventTime, SetToNow)
 {
   vscpEvent ev;

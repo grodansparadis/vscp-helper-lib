@@ -651,6 +651,18 @@ vscphlp_convertEventToHTML( vscpEvent *pEvent, char *p, size_t len );
 HELPERLIB_API int 
 vscphlp_convertEventExToHTML( vscpEventEx *pEventEx, char *p, size_t len );
 
+// JSON and XML back to an event. For a vscpEvent the library allocates
+// pdata: pass an event whose pdata is NULL, and release the data with
+// vscphlp_deleteVSCPevent.
+HELPERLIB_API int 
+vscphlp_convertJSONToEvent( vscpEvent *pEvent, const char *p );
+HELPERLIB_API int 
+vscphlp_convertJSONToEventEx( vscpEventEx *pEventEx, const char *p );
+HELPERLIB_API int 
+vscphlp_convertXMLToEvent( vscpEvent *pEvent, const char *p );
+HELPERLIB_API int 
+vscphlp_convertXMLToEventEx( vscpEventEx *pEventEx, const char *p );
+
 // Replaces vscphlp_setVscpEventFromString
 HELPERLIB_API int 
 vscphlp_convertStringToEvent(vscpEvent* pEvent, const char* p);

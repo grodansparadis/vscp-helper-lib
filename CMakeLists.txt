@@ -177,6 +177,11 @@ if(EXISTS "${CMAKE_ROOT}/Modules/CPack.cmake")
 
   SET(CPACK_SET_DESTDIR OFF)
 
+  # The install directories already start with usr/ (GNUInstallDirs with the
+  # install prefix "/"), so the DEB and RPM packages must not add their
+  # default /usr in front: that gave /usr/usr/lib/... in 16.0.0.304.
+  SET(CPACK_PACKAGING_INSTALL_PREFIX "/")
+
   IF(WIN32)
     SET(CPACK_GENERATOR "NSIS" "ZIP")
   ELSE()

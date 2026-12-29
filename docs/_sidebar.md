@@ -143,9 +143,13 @@
    * <small>**JSON**</small> 
      * [vscphlp_convertEventToJSON](vscphlp_converteventtojson.md)
      * [vscphlp_convertEventExToJSON](vscphlp_converteventextojson.md)
+     * [vscphlp_convertJSONToEvent](vscphlp_convertjsontoevent.md)
+     * [vscphlp_convertJSONToEventEx](vscphlp_convertjsontoeventex.md)
    * <small>**XML**</small>
      * [vscphlp_convertEventToXML](vscphlp_converteventtoxml.md)
      * [vscphlp_convertEventExToXML](vscphlp_converteventextoxml.md)
+     * [vscphlp_convertXMLToEvent](vscphlp_convertxmltoevent.md)
+     * [vscphlp_convertXMLToEventEx](vscphlp_convertxmltoeventex.md)
    * <small>**HTML**</small>
      * [vscphlp_convertEventToHTML](vscphlp_converteventtohtml.md)
      * [vscphlp_convertEventExToHTML](vscphlp_converteventextohtml.md)

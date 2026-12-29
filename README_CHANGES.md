@@ -7,6 +7,9 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- New `vscphlp_convertJSONToEvent()`, `vscphlp_convertJSONToEventEx()`, `vscphlp_convertXMLToEvent()` and `vscphlp_convertXMLToEventEx()`: read an event from the JSON or XML that `vscphlp_convertEvent(Ex)ToJSON/XML()` write (nanosecond time in `timestamp_ns`). Docs for each; round-trip tests in tests/alltest/api.cpp, which also check that the date is not a month late
+- `vscphlp_convertEventExToJSON()` copied nothing to the buffer on Windows
+- Packages: the DEB and RPM installed everything under /usr/usr (/usr/usr/lib/x86_64-linux-gnu/libvscphelper16.so, /usr/usr/include, ...), so the library was not found. CPack no longer adds /usr in front of the usr/ install directories. The pkg-config file links -lvscphelper16 (it said -lmylib) and its libdir includes the architecture directory
 - Docs: link to the documentation at the top of the README
 - vscp library b77097bc: VSCP event dates read from JSON and XML were one month late, and the legacy JSON key `vscpObId` is read
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
