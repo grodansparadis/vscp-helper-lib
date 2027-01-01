@@ -13,7 +13,7 @@
 # to the build. To use a local checkout instead of downloading set
 # for example -DFETCHCONTENT_SOURCE_DIR_VSCP=/path/to/vscp
 #
-# Copyright (C) 2000-2026 Åke Hedman, the VSCP Project
+# Copyright (C) 2000-2027 Åke Hedman, the VSCP Project
 # SPDX-License-Identifier: MIT
 
 include(FetchContent)

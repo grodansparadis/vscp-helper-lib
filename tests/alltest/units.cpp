@@ -2,7 +2,7 @@
 // the compiled unit table and the expressions loaded at runtime.
 //
 // The MIT License (MIT)
-// Copyright (c) 2000-2026 Ake Hedman, the VSCP project <info@vscp.org>
+// Copyright (c) 2000-2027 Ake Hedman, the VSCP project <info@vscp.org>
 
 #include <math.h>
 #include <string.h>

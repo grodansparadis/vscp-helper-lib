@@ -5,7 +5,7 @@
 //
 // The MIT License (MIT)
 //
-// Copyright (C) 2000-2026 Åke Hedman and contributors, The VSCP Project, 
+// Copyright (C) 2000-2027 Åke Hedman and contributors, The VSCP Project, 
 // <akhe@vscp.org>
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -34,14 +34,14 @@
 
 
 
-#define VSCP_HELPER_LIB_VERSION "16.0.0.327"
+#define VSCP_HELPER_LIB_VERSION "16.0.0.328"
 
 
 #define VSCP_HELPER_LIB_VERSION_MAJOR 16
 #define VSCP_HELPER_LIB_VERSION_MINOR 0
 #define VSCP_HELPER_LIB_VERSION_REVISION 0
 
-#define VSCP_HELPER_LIB_VERSION_PATCH 327
+#define VSCP_HELPER_LIB_VERSION_PATCH 328
 
 #if VSCP_HELPER_LIB_VERSION_REVISION < 0 || VSCP_HELPER_LIB_VERSION_REVISION > 255
 #error "VSCP_HELPER_LIB_VERSION_REVISION must be between 0 and 255"
